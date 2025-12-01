@@ -1,6 +1,6 @@
 import enums.Status;
-import manager.Managers;
 import manager.interfaces.TaskManager;
+import manager.Managers;
 import model.Epic;
 import model.Subtask;
 import model.Task;
@@ -52,6 +52,16 @@ public class Main {
         taskManager.getSubtaskById(sub2.getId());
         taskManager.getEpicById(epic2.getId());
         taskManager.getSubtaskById(sub3.getId());
+        taskManager.getTaskById(task1.getId());
+
+        // === Вывод результатов ===
+        printState("Текущее состояние трекера:", taskManager);
+
+        System.out.println("\nИстория просмотров задач:");
+        List<Task> history = taskManager.getHistory();
+        for (Task t : history) {
+            System.out.println(t);
+        }
 
         // Удаление задачи и эпика
         taskManager.removeTaskById(task2.getId());
@@ -61,7 +71,7 @@ public class Main {
         printState("Текущее состояние трекера:", taskManager);
 
         System.out.println("\nИстория просмотров задач:");
-        List<Task> history = taskManager.getHistory();
+        history = taskManager.getHistory();
         for (Task t : history) {
             System.out.println(t);
         }
